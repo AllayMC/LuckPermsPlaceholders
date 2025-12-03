@@ -1,0 +1,29 @@
+import org.allaymc.gradle.plugin.data.PluginDependency;
+
+plugins {
+    id("org.allaymc.gradle.plugin") version "0.2.0"
+}
+
+description = "Optional plugin which provides LuckPerms placeholders for Allay\'s PlaceholderAPI"
+
+allay {
+    api = "0.17.0"
+
+    plugin {
+        it.name = "LuckPermsPlaceholders"
+        it.version = "5.4.0"
+        it.entrance = ".LPPlaceholders"
+        it.authors = ["Luck", "daoge_cmd"]
+        it.website = "https://luckperms.net"
+        it.dependencies(new PluginDependency("LuckPerms", null, null), new PluginDependency("PlaceholderAPI", null, null))
+    }
+}
+
+dependencies {
+    implementation project(':common')
+    compileOnly 'org.allaymc:papi:0.1.1'
+}
+
+shadowJar {
+    archiveFileName = "LuckPermsPlaceholders-${allay.plugin.version.get()}-shaded.jar"
+}

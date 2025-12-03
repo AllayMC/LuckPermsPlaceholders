@@ -11,8 +11,11 @@ subprojects {
     group = 'me.lucko.luckperms.placeholders'
     version = '5.4-SNAPSHOT'
 
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
+    }
 
     repositories {
         mavenLocal()
